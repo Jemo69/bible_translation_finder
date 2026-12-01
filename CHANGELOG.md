@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.4.0
+
+Adds the Bible Gateway downloader used to generate JSON/SQL translation files.
+
+- **New `bible_gateway.py`**: downloads any supported translation book-by-book from Bible Gateway and emits `<TR>_books/*.json`, `<TR>_bible.json`, and `<TR>_bible.sql`.
+- **EasyEnglish Bible (EASY)**: registered explicitly, since the `meaningless` package does not ship it; verified end-to-end (66 books, 30,943 verses).
+- **Omitted verses dropped**: translations that skip a verse (e.g. Mark 11:26 in EASY) no longer produce an empty row.
+- **Rebuild without re-downloading**: `combine()` and `write_sql()` can regenerate JSON/SQL from existing per-book files.
+- **CLI arguments**: `python bible_gateway.py EASY` downloads only the requested translations.
+
 ## v0.3.0
 
 Brings together full Scripture querying/lookup capabilities with the OpenSong XML download and conversion pipeline.
